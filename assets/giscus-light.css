@@ -15,7 +15,7 @@ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","
 .gsc-comment-box-main{padding:0!important}
 .gsc-comment-box-write{border:0!important;background:transparent!important;padding:0!important}
 .gsc-comment-box-textarea{background:#f6f6f9!important;border:1px solid #e2e2e7!important;border-radius:16px!important;padding:14px 16px!important;font-size:15px!important;line-height:1.6;min-height:104px!important;color:#1d1d1f!important;box-shadow:none!important;resize:vertical}
-.gsc-comment-box-textarea:focus{outline:none!important;border-color:#6A62F7!important;box-shadow:0 0 0 3px rgba(106,98,247,.35)!important}
+.gsc-comment-box-textarea:focus,.gsc-comment-box-textarea:focus-visible,.form-control:focus,.form-control:focus-visible{outline:none!important;border-color:#e2e2e7!important;box-shadow:none!important}
 .gsc-comment-box-textarea::placeholder{color:#6e6e73}
 .gsc-comment-box-textarea-extras{display:none!important}
 .gsc-comment-box-preview{background:#f6f6f9;border-radius:16px}
