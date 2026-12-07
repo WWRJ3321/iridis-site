@@ -1813,10 +1813,10 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
 (()=>{const b=document.querySelector('.mus');if(!b)return;
 const LEN=68.5714286;let ctx,g,src,buf,on=false,loading=null,el;
 const set=v=>{on=v;b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',v?'暂停背景音乐':'播放背景音乐')};
-const load=()=>loading||(loading=fetch('assets/iridis-bgm.mp3').then(r=>r.arrayBuffer()).then(d=>new Promise((ok,no)=>ctx.decodeAudioData(d,ok,no))).then(x=>buf=x));
+const load=()=>loading||(loading=fetch('assets/iridis-bgm.mp3?v=2').then(r=>r.arrayBuffer()).then(d=>new Promise((ok,no)=>ctx.decodeAudioData(d,ok,no))).then(x=>buf=x));
 const start=()=>{src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=0;src.loopEnd=Math.min(LEN,buf.duration);src.connect(g);src.start()};
 const fadeTo=(v,s)=>{const t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(v,t+s)};
-const legacy=()=>{if(!el){el=new Audio('assets/iridis-bgm.mp3');el.loop=true;el.volume=1}if(el.paused){el.play().then(()=>set(true)).catch(()=>set(false))}else{el.pause();set(false)}};
+const legacy=()=>{if(!el){el=new Audio('assets/iridis-bgm.mp3?v=2');el.loop=true;el.volume=1}if(el.paused){el.play().then(()=>set(true)).catch(()=>set(false))}else{el.pause();set(false)}};
 b.addEventListener('click',async()=>{
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC||el){legacy();return}
