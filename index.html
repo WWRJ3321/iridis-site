@@ -319,7 +319,7 @@ a.fbc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(0,0,0,.
 .board .bh{display:flex;align-items:center;gap:14px}
 .board .bh .h3{margin-top:0;font-size:22px}
 .board .bh p{margin-top:2px}
-.gsc{margin-top:20px;min-height:180px}
+.gsc{margin-top:16px;min-height:180px}
 .gsc iframe{width:100%;border:0}
 .gsc .gfb{display:flex;align-items:center;justify-content:center;min-height:180px;color:var(--mute);font-size:15px}
 .gsc .gfb a{color:var(--ink);font-weight:600;margin-left:6px}
@@ -1828,7 +1828,7 @@ document.addEventListener('visibilitychange',()=>{if(ctx&&on){document.hidden?ct
 })();
 </script>
 <script>
-(function(){var box=document.querySelector('[data-giscus]');if(!box)return;var B='https://wwrj3321.github.io/iridis-site/assets/giscus-',mq=window.matchMedia('(prefers-color-scheme: dark)');function TH(){return B+(mq.matches?'dark':'light')+'.css';}
+(function(){var box=document.querySelector('[data-giscus]');if(!box)return;var B='https://wwrj3321.github.io/iridis-site/assets/giscus-',mq=window.matchMedia('(prefers-color-scheme: dark)');function TH(){return B+(mq.matches?'dark':'light')+'.css?v=2';}
 mq.addEventListener&&mq.addEventListener('change',function(){var f=box.querySelector('iframe.giscus-frame');f&&f.contentWindow.postMessage({giscus:{setConfig:{theme:TH()}}},'https://giscus.app');});var done=false;
 function load(){if(done)return;done=true;var g=document.createElement('script');g.src='https://giscus.app/client.js';g.async=true;g.crossOrigin='anonymous';
 var a={'data-repo':'WWRJ3321/IRIDIS','data-repo-id':'R_kgDOVPnrxA','data-category':'Announcements','data-category-id':'DIC_kwDOVPnrxM4DM3IO','data-mapping':'specific','data-term':'留言板','data-strict':'1','data-reactions-enabled':'0','data-emit-metadata':'0','data-input-position':'top','data-theme':TH(),'data-lang':'zh-CN','data-loading':'lazy'};

@@ -19,7 +19,7 @@ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","
 .gsc-comment-box-textarea::placeholder{color:#6e6e73}
 .gsc-comment-box-textarea-extras{display:none!important}
 .gsc-comment-box-preview{background:#f6f6f9;border-radius:16px}
-.gsc-comment-box-bottom{border:0!important;padding:12px 0 0!important;align-items:center}
+.gsc-comment-box-bottom{border:0!important;padding:0!important;align-items:center}
 .gsc-comment-box-bottom a,.gsc-comment-box-bottom .link{color:#6e6e73!important;text-decoration:none!important;font-size:13.5px}
 .gsc-comment-box-bottom svg{color:#6e6e73}
 .btn,.btn-primary{border-radius:999px!important;font-weight:600!important;font-size:14px!important;padding:8px 20px!important;border:0!important;box-shadow:none!important}
@@ -30,3 +30,11 @@ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","
 .gsc-comment{border-color:#e2e2e7!important}
 .gsc-comment-header,.gsc-reply-box{background:transparent!important}
 .gsc-loading-text{color:#6e6e73}
+.gsc-main{gap:14px!important}
+.gsc-comments{gap:12px!important}
+.gsc-comment-box-main{margin:0!important}
+.gsc-comment-box-write,.gsc-comment-box-write:focus-within{border:0!important;box-shadow:none!important;outline:none!important;border-radius:16px!important}
+.gsc-comment-box-textarea{resize:none!important;display:block}
+.gsc-comment-box-bottom{margin:12px 0 0!important}
+.link-secondary,.link-secondary *{text-decoration:none!important;color:#6e6e73!important}
+.link-secondary:hover{color:#1d1d1f!important}
