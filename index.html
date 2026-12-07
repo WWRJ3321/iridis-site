@@ -1828,9 +1828,10 @@ document.addEventListener('visibilitychange',()=>{if(ctx&&on){document.hidden?ct
 })();
 </script>
 <script>
-(function(){var box=document.querySelector('[data-giscus]');if(!box)return;var done=false;
+(function(){var box=document.querySelector('[data-giscus]');if(!box)return;var B='https://wwrj3321.github.io/iridis-site/assets/giscus-',mq=window.matchMedia('(prefers-color-scheme: dark)');function TH(){return B+(mq.matches?'dark':'light')+'.css';}
+mq.addEventListener&&mq.addEventListener('change',function(){var f=box.querySelector('iframe.giscus-frame');f&&f.contentWindow.postMessage({giscus:{setConfig:{theme:TH()}}},'https://giscus.app');});var done=false;
 function load(){if(done)return;done=true;var g=document.createElement('script');g.src='https://giscus.app/client.js';g.async=true;g.crossOrigin='anonymous';
-var a={'data-repo':'WWRJ3321/IRIDIS','data-repo-id':'R_kgDOVPnrxA','data-category':'Announcements','data-category-id':'DIC_kwDOVPnrxM4DM3IO','data-mapping':'specific','data-term':'留言板','data-strict':'1','data-reactions-enabled':'1','data-emit-metadata':'0','data-input-position':'top','data-theme':'preferred_color_scheme','data-lang':'zh-CN','data-loading':'lazy'};
+var a={'data-repo':'WWRJ3321/IRIDIS','data-repo-id':'R_kgDOVPnrxA','data-category':'Announcements','data-category-id':'DIC_kwDOVPnrxM4DM3IO','data-mapping':'specific','data-term':'留言板','data-strict':'1','data-reactions-enabled':'0','data-emit-metadata':'0','data-input-position':'top','data-theme':TH(),'data-lang':'zh-CN','data-loading':'lazy'};
 for(var k in a)g.setAttribute(k,a[k]);box.appendChild(g);
 var f=box.querySelector('.gfb');var t=setInterval(function(){if(box.querySelector('iframe')){f&&f.remove();clearInterval(t);}},300);
 setTimeout(function(){if(!box.querySelector('iframe')&&f){f.innerHTML='留言没加载出来<a href="https://github.com/WWRJ3321/IRIDIS/discussions">去讨论区</a>';clearInterval(t);}},12000);}
