@@ -1816,12 +1816,12 @@ const set=v=>{on=v;b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',
 const load=()=>loading||(loading=fetch('assets/iridis-bgm.mp3').then(r=>r.arrayBuffer()).then(d=>new Promise((ok,no)=>ctx.decodeAudioData(d,ok,no))).then(x=>buf=x));
 const start=()=>{src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=0;src.loopEnd=Math.min(LEN,buf.duration);src.connect(g);src.start()};
 const fadeTo=(v,s)=>{const t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(v,t+s)};
-const legacy=()=>{if(!el){el=new Audio('assets/iridis-bgm.mp3');el.loop=true;el.volume=.55}if(el.paused){el.play().then(()=>set(true)).catch(()=>set(false))}else{el.pause();set(false)}};
+const legacy=()=>{if(!el){el=new Audio('assets/iridis-bgm.mp3');el.loop=true;el.volume=1}if(el.paused){el.play().then(()=>set(true)).catch(()=>set(false))}else{el.pause();set(false)}};
 b.addEventListener('click',async()=>{
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC||el){legacy();return}
   if(!ctx){ctx=new AC();g=ctx.createGain();g.gain.value=0;g.connect(ctx.destination)}
-  if(!on){set(true);try{await ctx.resume();await load();if(!on)return;if(!src)start();fadeTo(.55,1.4)}catch(e){ctx.close();ctx=null;legacy()}}
+  if(!on){set(true);try{await ctx.resume();await load();if(!on)return;if(!src)start();fadeTo(1,1.4)}catch(e){ctx.close();ctx=null;legacy()}}
   else{set(false);fadeTo(0,.6);setTimeout(()=>{if(!on)ctx.suspend()},650)}
 });
 document.addEventListener('visibilitychange',()=>{if(ctx&&on){document.hidden?ctx.suspend():ctx.resume()}else if(el&&on){document.hidden?el.pause():el.play().catch(()=>{})}});
