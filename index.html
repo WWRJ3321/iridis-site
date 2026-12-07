@@ -315,6 +315,15 @@ a.fbc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(0,0,0,.
 .board{grid-column:span 2;background:transparent;border:2px dashed var(--dash);min-height:200px;align-items:center;justify-content:center;text-align:center}
 .board .ic{background:var(--el)}
 .board .h3{font-size:22px}
+.board{grid-column:span 2;background:var(--card);border:0;min-height:0;align-items:stretch;justify-content:flex-start;text-align:left}
+.board .bh{display:flex;align-items:center;gap:14px}
+.board .bh .h3{margin-top:0;font-size:22px}
+.board .bh p{margin-top:2px}
+.gsc{margin-top:20px;min-height:180px}
+.gsc iframe{width:100%;border:0}
+.gsc .gfb{display:flex;align-items:center;justify-content:center;min-height:180px;color:var(--mute);font-size:15px}
+.gsc .gfb a{color:var(--ink);font-weight:600;margin-left:6px}
+@media (max-width:760px){.board{padding:24px 16px}.board .bh{padding:0}}
 
 /* ---------- final ---------- */
 .final{margin-top:112px;background:var(--card);border-radius:var(--r-xl);padding:80px 32px;text-align:center;position:relative;overflow:hidden}
@@ -664,7 +673,7 @@ a.fbc:hover .ic{transform:scale(1.08) rotate(-4deg);background:var(--brand-soft)
 .glass{background:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 0 0 1px var(--glass-bd),var(--shadow-float)}
 
 /* card depth */
-.panel,.bx:not(.dark),.step,.specs,.priv,.fbc:not(.board),.final,.qa{box-shadow:var(--shadow-card)}
+.panel,.bx:not(.dark),.step,.specs,.priv,.fbc,.final,.qa{box-shadow:var(--shadow-card)}
 a.fbc:hover{box-shadow:var(--shadow-float)}
 
 /* unified icon tile */
@@ -1451,9 +1460,8 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
         <a class="go" href="https://github.com/WWRJ3321/IRIDIS">WWRJ3321/IRIDIS<svg class="ico"><use href="#i-right"/></svg></a>
       </div>
       <div class="fbc board" id="guestbook">
-        <span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span>
-        <h3 class="h3">留言板</h3>
-        <p>即将上线，先去讨论区留言</p>
+        <div class="bh"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span><div><h3 class="h3">留言板</h3><p>登录 GitHub 就能留言</p></div></div>
+        <div class="gsc" data-giscus><div class="gfb">留言加载中</div></div>
       </div>
     </div>
   </div>
@@ -1818,6 +1826,15 @@ b.addEventListener('click',async()=>{
 });
 document.addEventListener('visibilitychange',()=>{if(ctx&&on){document.hidden?ctx.suspend():ctx.resume()}else if(el&&on){document.hidden?el.pause():el.play().catch(()=>{})}});
 })();
+</script>
+<script>
+(function(){var box=document.querySelector('[data-giscus]');if(!box)return;var done=false;
+function load(){if(done)return;done=true;var g=document.createElement('script');g.src='https://giscus.app/client.js';g.async=true;g.crossOrigin='anonymous';
+var a={'data-repo':'WWRJ3321/IRIDIS','data-repo-id':'R_kgDOVPnrxA','data-category':'Announcements','data-category-id':'DIC_kwDOVPnrxM4DM3IO','data-mapping':'specific','data-term':'留言板','data-strict':'1','data-reactions-enabled':'1','data-emit-metadata':'0','data-input-position':'top','data-theme':'preferred_color_scheme','data-lang':'zh-CN','data-loading':'lazy'};
+for(var k in a)g.setAttribute(k,a[k]);box.appendChild(g);
+var f=box.querySelector('.gfb');var t=setInterval(function(){if(box.querySelector('iframe')){f&&f.remove();clearInterval(t);}},300);
+setTimeout(function(){if(!box.querySelector('iframe')&&f){f.innerHTML='留言没加载出来<a href="https://github.com/WWRJ3321/IRIDIS/discussions">去讨论区</a>';clearInterval(t);}},12000);}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){load();io.disconnect();}},{rootMargin:'600px'});io.observe(box);}else load();})();
 </script>
 </body>
 </html>
