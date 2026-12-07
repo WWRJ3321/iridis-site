@@ -319,6 +319,11 @@ a.fbc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(0,0,0,.
 .board .bh{display:flex;align-items:center;gap:14px}
 .board .bh .h3{margin-top:0;font-size:22px}
 .board .bh p{margin-top:2px}
+.board .bh{width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.board .bh>div{flex:1}
+.board .bchev{flex:none;width:22px;height:22px;color:var(--mute);transform:rotate(90deg);transition:transform .25s}
+.board .bh[aria-expanded="true"] .bchev{transform:rotate(-90deg)}
+.gsc[hidden]{display:none}
 .gsc{margin-top:16px;min-height:180px}
 .gsc iframe{width:100%;border:0}
 .gsc .gfb{display:flex;align-items:center;justify-content:center;min-height:180px;color:var(--mute);font-size:15px}
@@ -1460,8 +1465,8 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
         <a class="go" href="https://github.com/WWRJ3321/IRIDIS">WWRJ3321/IRIDIS<svg class="ico"><use href="#i-right"/></svg></a>
       </div>
       <div class="fbc board" id="guestbook">
-        <div class="bh"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span><div><h3 class="h3">留言板</h3><p>登录 GitHub 就能留言</p></div></div>
-        <div class="gsc" data-giscus><div class="gfb">留言加载中</div></div>
+        <button class="bh" type="button" aria-expanded="false" aria-controls="gsc-box"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span><div><h3 class="h3">留言板</h3><p>登录 GitHub 就能留言</p></div><svg class="ico bchev"><use href="#i-chev"/></svg></button>
+        <div class="gsc" id="gsc-box" data-giscus hidden><div class="gfb">留言加载中</div></div>
       </div>
     </div>
   </div>
@@ -1835,7 +1840,7 @@ var a={'data-repo':'WWRJ3321/IRIDIS','data-repo-id':'R_kgDOVPnrxA','data-categor
 for(var k in a)g.setAttribute(k,a[k]);box.appendChild(g);
 var f=box.querySelector('.gfb');var t=setInterval(function(){if(box.querySelector('iframe')){f&&f.remove();clearInterval(t);}},300);
 setTimeout(function(){if(!box.querySelector('iframe')&&f){f.innerHTML='留言没加载出来<a href="https://github.com/WWRJ3321/IRIDIS/discussions">去讨论区</a>';clearInterval(t);}},12000);}
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){load();io.disconnect();}},{rootMargin:'600px'});io.observe(box);}else load();})();
+var btn=document.querySelector('#guestbook .bh');btn&&btn.addEventListener('click',function(){var open=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',open);box.hidden=!open;if(open)load();});})();
 </script>
 <script data-nohash>
 (function(){var clean=function(){if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);};
