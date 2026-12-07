@@ -1837,5 +1837,10 @@ var f=box.querySelector('.gfb');var t=setInterval(function(){if(box.querySelecto
 setTimeout(function(){if(!box.querySelector('iframe')&&f){f.innerHTML='留言没加载出来<a href="https://github.com/WWRJ3321/IRIDIS/discussions">去讨论区</a>';clearInterval(t);}},12000);}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){load();io.disconnect();}},{rootMargin:'600px'});io.observe(box);}else load();})();
 </script>
+<script data-nohash>
+(function(){var clean=function(){if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;var t=document.querySelector(h);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});clean();});
+if(location.hash){window.addEventListener('load',function(){setTimeout(clean,600);});}})();
+</script>
 </body>
 </html>
