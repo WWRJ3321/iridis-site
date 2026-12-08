@@ -1100,7 +1100,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
     <h1 class="display">一站式<br><span class="grad-text">安卓本地 AI</span></h1>
     <p class="lead"><span class="ib">聊天、智能体、生图、语音、翻译，</span><span class="ib">全在手机上跑</span></p>
     <div class="cta">
-      <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.3.0/IRIDIS-3.3.0.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
+      <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.4.2/IRIDIS-3.4.2.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
       <a class="btn btn-line" href="https://github.com/WWRJ3321/IRIDIS"><svg class="ico"><use href="#i-github"/></svg>GitHub<span class="stars" data-stars hidden></span></a>
     </div>
     <p class="rel-meta" data-rel hidden><i></i><span></span></p>
@@ -1479,7 +1479,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
     <h2 class="h2">装上 IRIDIS</h2>
     <p class="lead">一站式安卓本地 AI，免费开源</p>
     <div class="cta">
-      <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.3.0/IRIDIS-3.3.0.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
+      <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.4.2/IRIDIS-3.4.2.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
       <a class="btn btn-line" href="https://github.com/WWRJ3321/IRIDIS"><svg class="ico"><use href="#i-github"/></svg>GitHub<span class="stars" data-stars hidden></span></a>
     </div>
   </div>
@@ -1492,7 +1492,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
     <span>基于 Apache-2.0 协议开源</span>
     <div class="links">
       <a href="https://github.com/WWRJ3321/IRIDIS">GitHub</a>
-      <a data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.3.0/IRIDIS-3.3.0.apk">下载</a>
+      <a data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.4.2/IRIDIS-3.4.2.apk">下载</a>
       <a href="https://github.com/WWRJ3321/IRIDIS/discussions">讨论区</a>
       <a href="https://github.com/WWRJ3321/IRIDIS/issues">反馈 Bug</a>
     </div>
@@ -1502,7 +1502,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
 <div class="mbar glass" aria-label="下载 IRIDIS">
   <img src="assets/app-icon.svg" alt="">
   <div><b>IRIDIS</b><small data-rel-short>免费开源 · Android 12+</small></div>
-  <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.3.0/IRIDIS-3.3.0.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
+  <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.4.2/IRIDIS-3.4.2.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
 </div>
 
 <script>
@@ -1659,26 +1659,30 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
   /* ---------- latest release + stars (GitHub API, cached, silent on failure) ---------- */
   var REPO='WWRJ3321/IRIDIS';
   function cached(key,url){
-    try{var c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<36e5)return Promise.resolve(c.v)}catch(err){}
+    try{var c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<6e5)return Promise.resolve(c.v)}catch(err){}
     return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){
       try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),v:v}))}catch(err){}return v;
     });
   }
   function fmtStars(n){return n>=1000?(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k':String(n)}
-  cached('iridis-rel','https://api.github.com/repos/'+REPO+'/releases/latest').then(function(r){
-    if(!r||!r.tag_name)return;
-    var apk=(r.assets||[]).filter(function(a){return /\.apk$/i.test(a.name)})[0];
-    var parts=['最新版 '+r.tag_name];
-    if(r.published_at)parts.push(r.published_at.slice(0,10));
-    if(apk)parts.push((apk.size/1048576).toFixed(0)+' MB');
+  // 先读本站 latest.json（Actions 每 30 分钟从 GitHub 更新，不受接口限流），失败再直接问 GitHub
+  function ymd(iso){var d=new Date(iso);if(isNaN(d))return String(iso).slice(0,10);function p(n){return (n<10?'0':'')+n}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+  function show(v){
+    if(!v||!v.tag)return;
+    var parts=['最新版 '+v.tag];
+    if(v.date)parts.push(ymd(v.date));
+    if(v.size)parts.push((v.size/1048576).toFixed(0)+' MB');
     $$('[data-rel]').forEach(function(el){el.querySelector('span').textContent=parts.join(' · ');el.hidden=false});
-    $$('[data-rel-tag]').forEach(function(el){el.textContent=r.tag_name});
-    if(apk&&apk.browser_download_url)$$('[data-apk]').forEach(function(el){el.href=apk.browser_download_url});
-  }).catch(function(){});
-  cached('iridis-repo','https://api.github.com/repos/'+REPO).then(function(r){
-    if(!r||typeof r.stargazers_count!=='number'||r.stargazers_count<1)return;
-    $$('[data-stars]').forEach(function(el){el.textContent='★ '+fmtStars(r.stargazers_count);el.hidden=false});
-  }).catch(function(){});
+    $$('[data-rel-tag]').forEach(function(el){el.textContent=v.tag});
+    if(v.apk)$$('[data-apk]').forEach(function(el){el.href=v.apk});
+    if(typeof v.stars==='number'&&v.stars>0)$$('[data-stars]').forEach(function(el){el.textContent='★ '+fmtStars(v.stars);el.hidden=false});
+  }
+  fetch('latest.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(show).catch(function(){
+    Promise.all([cached('iridis-rel2','https://api.github.com/repos/'+REPO+'/releases/latest'),cached('iridis-repo2','https://api.github.com/repos/'+REPO).catch(function(){return {}})]).then(function(a){
+      var r=a[0],apk=(r.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0];
+      show({tag:r.tag_name,date:r.published_at,size:apk&&apk.size,apk:apk&&apk.browser_download_url,stars:a[1].stargazers_count});
+    }).catch(function(){});
+  });
 })();
 
 
