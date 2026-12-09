@@ -10,6 +10,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="IRIDIS · 一站式安卓本地 AI">
 <meta property="og:description" content="聊天、智能体、生图、语音、翻译，全在手机上跑。免费开源 Apache-2.0。">
+<meta property="og:url" content="https://wwrj3321.github.io/iridis-site/">
+<meta property="og:image" content="https://wwrj3321.github.io/iridis-site/assets/og-icon.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="IRIDIS 应用图标">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IRIDIS · 一站式安卓本地 AI">
+<meta name="twitter:description" content="聊天、智能体、生图、语音、翻译，全在手机上跑。免费开源 Apache-2.0。">
+<meta name="twitter:image" content="https://wwrj3321.github.io/iridis-site/assets/og-icon.png">
 <link rel="apple-touch-icon" href="assets/app-icon.png">
 <meta name="color-scheme" content="light dark">
 <script>document.documentElement.classList.add('js')</script>
@@ -17,9 +26,9 @@
 <style>
 :root{
   --bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#424245;--mute:#6e6e73;--line:#e2e2e7;
-  --brand:#6A62F7;--cyan:#1FA8E8;--brand-soft:#eeedfe;--brand-ink:#4b43e0;--brand-t:#6A62F7;
+  --brand:#6A62F7;--cyan:#1FA8E8;--brand-soft:#eeedfe;--brand-ink:#4b43e0;--brand-t:#5b53ea;
   --surf:#f6f6f9;--surf2:#f1f1f5;--bd:#ececf1;--el:#fff;--screen:#fbfbfd;--solid:#111114;--solid-h:#2a2a30;--on-solid:#fff;
-  --nav-bg:rgba(245,245,247,.78);--nav-solid:rgba(250,250,252,.97);--hair:rgba(0,0,0,.06);--line-btn:rgba(0,0,0,.16);--dim:#a1a1a6;--seg:#e8e8ed;--dash:#d2d2d8;
+  --nav-bg:rgba(245,245,247,.78);--nav-solid:rgba(250,250,252,.97);--hair:rgba(0,0,0,.06);--line-btn:rgba(0,0,0,.16);--dim:#a1a1a6;--dim-t:#86868b;--seg:#e8e8ed;--dash:#d2d2d8;
   --vis-bg:linear-gradient(160deg,#f3f2ff 0%,#eef7fc 100%);--vis-bg-m:linear-gradient(180deg,#fff 0%,#f1f0ff 30%,#eef7fc 100%);
   --spot:rgba(106,98,247,.07);--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.34,1.4,.5,1);
   --r-xl:32px;--r-lg:24px;
@@ -56,7 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--brand-t);letter-spacing:.02em}
 .display{font-size:clamp(46px,8.4vw,112px);font-weight:800;line-height:1.04;letter-spacing:-.035em}
 .h2{font-size:clamp(36px,5.6vw,72px);font-weight:800;line-height:1.08;letter-spacing:-.03em}
-.h2 .dim{color:var(--dim);font-weight:700}
+.h2 .dim{color:var(--dim-t);font-weight:700}
 .h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.02em}
 .lead{font-size:clamp(17px,1.6vw,21px);color:var(--ink2);line-height:1.65}
 .mute{color:var(--mute)}
@@ -285,7 +294,7 @@ section{padding:112px 0 0}
 .stay{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
 .stay span{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:700;padding:12px 20px;border-radius:999px;background:var(--surf)}
 .stay .ico{color:var(--brand-t);font-size:19px}
-.net h4{font-size:15px;font-weight:700;color:var(--mute);margin-bottom:14px}
+.net h3{font-size:15px;font-weight:700;color:var(--mute);margin-bottom:14px}
 .net ul{list-style:none;display:flex;flex-direction:column;gap:2px;border-radius:22px;overflow:hidden}
 .net li{display:flex;align-items:center;gap:14px;background:var(--surf);padding:18px 20px;font-size:16px;font-weight:500}
 .net li .ico{font-size:20px;color:var(--ink2)}
@@ -320,7 +329,7 @@ a.fbc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(0,0,0,.
 .board .bh .h3{margin-top:0;font-size:22px}
 .board .bh p{margin-top:2px}
 .board .bh{width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.board .bh>div{flex:1}
+.board .bh>.bt{flex:1;display:block}.board .bh .bt>span{display:block}.board .bh .bp{color:var(--mute);font-size:15.5px;margin-top:2px}
 .board .bchev{flex:none;width:22px;height:22px;color:var(--mute);transform:rotate(90deg);transition:transform .25s}
 .board .bh[aria-expanded="true"] .bchev{transform:rotate(-90deg)}
 .gsc[hidden]{display:none}
@@ -627,7 +636,7 @@ a.fbc:hover .ic{transform:scale(1.08) rotate(-4deg);background:var(--brand-soft)
     --bg:#0b0b0f;--card:#16161b;--ink:#f5f5f7;--ink2:#cfcfd6;--mute:#8e8e96;--line:#2a2a31;
     --brand-soft:rgba(106,98,247,.2);--brand-ink:#b3aeff;--brand-t:#8f89ff;
     --surf:#1f1f25;--surf2:#26262d;--bd:#2d2d35;--el:#1d1d23;--screen:#101014;--solid:#f5f5f7;--solid-h:#ffffff;--on-solid:#111114;
-    --nav-bg:rgba(11,11,15,.72);--nav-solid:rgba(18,18,23,.97);--hair:rgba(255,255,255,.08);--line-btn:rgba(255,255,255,.22);--dim:#5c5c66;--seg:#1c1c22;--dash:#34343d;
+    --nav-bg:rgba(11,11,15,.72);--nav-solid:rgba(18,18,23,.97);--hair:rgba(255,255,255,.08);--line-btn:rgba(255,255,255,.22);--dim:#5c5c66;--dim-t:#6e6e78;--seg:#1c1c22;--dash:#34343d;
     --vis-bg:linear-gradient(160deg,#17152a 0%,#0f1a24 100%);--vis-bg-m:linear-gradient(180deg,#16161b 0%,#17152a 30%,#0f1a24 100%);
     --spot:rgba(143,137,255,.09);
     color-scheme:dark;
@@ -882,7 +891,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
   /* bento */
   .bx{padding:24px 20px;border-radius:22px}
   .bx .h3,.step .h3,.fbc .h3{font-size:21px}
-  .bx p,.step p,.fbc p{font-size:14.5px}
+  .bx p,.step p,.fbc p,.board .bh .bp{font-size:14.5px}
   .bx.dark{min-height:340px}
   .bx .eng-title{font-size:26px}
   .engines span{font-size:13.5px;padding:7px 12px}
@@ -1156,7 +1165,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
       <div class="navbar"><i></i></div>
     </div></div>
   </div></div>
-  <div class="fan-dots" role="tablist" aria-label="切换预览"><button type="button" aria-label="智能体"></button><button type="button" aria-label="新对话"></button><button type="button" aria-label="生图"></button></div>
+  <div class="fan-dots" role="tablist" aria-label="切换预览"><button type="button" role="tab" aria-label="智能体"></button><button type="button" role="tab" aria-label="新对话"></button><button type="button" role="tab" aria-label="生图"></button></div>
   <div class="hero-fade"></div>
 </section>
 
@@ -1376,7 +1385,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
         </div>
       </div>
     </div>
-    <div class="dots" aria-label="步骤"></div>
+    <div class="dots" role="group" aria-label="步骤"></div>
     <div class="specs">
       <div class="spec"><small>系统</small><b>Android 12+</b><span>arm64 设备</span></div>
       <div class="spec"><small>处理器（建议）</small><b>骁龙 8 Gen 1</b><span>及以上</span></div>
@@ -1396,7 +1405,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
         <div class="stay"><span><svg class="ico"><use href="#i-chat"/></svg>对话</span><span><svg class="ico"><use href="#i-brain"/></svg>记忆</span><span><svg class="ico"><use href="#i-file"/></svg>文件</span></div>
       </div>
       <div class="net">
-        <h4>只在这些时候联网</h4>
+        <h3>只在这些时候联网</h3>
         <ul>
           <li><span class="it sm"><svg class="ico"><use href="#i-cloud"/></svg></span><span>下载模型、语音包、翻译包</span></li>
           <li><span class="it sm"><svg class="ico"><use href="#i-search"/></svg></span><span>智能体联网搜索</span></li>
@@ -1456,7 +1465,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
         <span class="ic"><svg class="ico"><use href="#i-users"/></svg></span>
         <h3 class="h3">QQ 群 · WWRJ的小窝</h3>
         <div class="qq">1106294553</div>
-        <button class="copy" type="button" data-copy="1106294553"><svg class="ico c1"><use href="#i-copy"/></svg><svg class="ico c2"><use href="#i-check"/></svg><span>复制群号</span></button>
+        <button class="copy" type="button" data-copy="1106294553"><svg class="ico c1"><use href="#i-copy"/></svg><svg class="ico c2"><use href="#i-check"/></svg><span aria-live="polite">复制群号</span></button>
       </div>
       <div class="fbc">
         <span class="ic"><svg class="ico"><use href="#i-github"/></svg></span>
@@ -1465,7 +1474,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
         <a class="go" href="https://github.com/WWRJ3321/IRIDIS">WWRJ3321/IRIDIS<svg class="ico"><use href="#i-right"/></svg></a>
       </div>
       <div class="fbc board" id="guestbook">
-        <button class="bh" type="button" aria-expanded="false" aria-controls="gsc-box"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span><div><h3 class="h3">留言板</h3><p>登录 GitHub 就能留言</p></div><svg class="ico bchev"><use href="#i-chev"/></svg></button>
+        <button class="bh" type="button" aria-expanded="false" aria-controls="gsc-box"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span><span class="bt"><span class="h3">留言板</span><span class="bp">登录 GitHub 就能留言</span></span><svg class="ico bchev"><use href="#i-chev"/></svg></button>
         <div class="gsc" id="gsc-box" data-giscus hidden><div class="gfb">留言加载中</div></div>
       </div>
     </div>
@@ -1499,7 +1508,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
   </div>
 </footer>
 <div class="mscrim" aria-hidden="true"></div>
-<div class="mbar glass" aria-label="下载 IRIDIS">
+<div class="mbar glass" role="region" aria-label="下载 IRIDIS">
   <img src="assets/app-icon.svg" alt="">
   <div><b>IRIDIS</b><small data-rel-short>免费开源 · Android 12+</small></div>
   <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.4.2/IRIDIS-3.4.2.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
@@ -1800,12 +1809,12 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
       p.classList.toggle('back',!!was&&was!=='c'&&pos!=='c'&&was!==pos);
       p.dataset.pos=pos;
     });
-    dots.forEach(function(b,i){b.classList.toggle('on',i===c);b.setAttribute('aria-selected',i===c)});
+    dots.forEach(function(b,i){b.classList.toggle('on',i===c);b.setAttribute('aria-selected',i===c);b.tabIndex=i===c?0:-1});
   }
   function go(k){c=(k+n)%n;render()}
   render();
   ph.forEach(function(p,i){p.addEventListener('click',function(){if(i!==c&&!moved)go(i)})});
-  dots.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
+  dots.forEach(function(b,i){b.addEventListener('click',function(){go(i)});b.addEventListener('keydown',function(e){var k=e.key,t=k==='ArrowRight'?c+1:k==='ArrowLeft'?c-1:k==='Home'?0:k==='End'?n-1:null;if(t===null)return;e.preventDefault();go(t);dots[c].focus()})});
   var x0=null,y0=0,moved=false;
   stage.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;moved=false});
   stage.addEventListener('pointermove',function(e){if(x0!==null&&Math.abs(e.clientX-x0)>10)moved=true});
