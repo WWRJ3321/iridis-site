@@ -6,7 +6,7 @@
 ## 结构
 - index.html：整站。纯 HTML、CSS 和原生 JS，没有框架和构建步骤，字体用系统字体。直接改这个文件，推送到 main 就会上线。
 - assets/：
-  - mark.svg 是 logo 图形，已定稿，不要改。
+  - mark.svg 是 logo 图形（3.5 新标志，12-10 RJ 定稿：#5B6FF5→#1FA8E8），不要随意改。
   - app-icon.svg / app-icon.png / favicon.svg 是应用图标。
   - wordmark-light.svg / wordmark-dark.svg 是字标，跟随深浅色切换。
   - iridis-bgm.mp3 是背景音乐，默认不播放。
