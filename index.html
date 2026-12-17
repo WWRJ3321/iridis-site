@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IRIDIS · 一站式安卓本地 AI</title>
-<meta name="description" content="一站式安卓本地 AI。聊天、智能体、生图、语音、翻译，全在手机上跑；离线可用，数据不出手机；免费开源 Apache-2.0。">
+<meta name="description" content="一站式安卓本地 AI。聊天、智能体、生图、语音、翻译，全在手机上跑，本地模型离线可用；也能接 OpenAI 兼容的云端模型。免费开源 Apache-2.0。">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -235,6 +235,12 @@ section{padding:112px 0 0}
 .mem-row .ico{font-size:18px;color:var(--brand-t)}
 .mem-row .r{margin-left:auto;font-size:12px;color:var(--mute)}
 
+/* cloud models (wide card) */
+.bx.wide{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;align-items:end}
+.cloud .lan-tags{flex-wrap:wrap}
+.cloud .mem{margin-top:0;padding-top:0}
+@media (max-width:900px){.bx.wide{grid-template-columns:1fr;grid-column:auto}.cloud .mem{padding-top:8px}}
+
 /* lan mini */
 .lan{margin-top:auto;padding-top:26px;display:flex;align-items:center;gap:10px}
 .dev{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
@@ -243,6 +249,8 @@ section{padding:112px 0 0}
 .dev .lap{width:84px;height:56px;border-radius:8px 8px 2px 2px;border:2.5px solid var(--ink);position:relative;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--ink2)}
 .dev .lap::after{content:"";position:absolute;left:-12px;right:-12px;bottom:-9px;height:5px;border-radius:0 0 6px 6px;background:var(--ink)}
 .link{flex:1;position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--brand) 0 6px,transparent 6px 12px)}
+.link .back{position:absolute;left:0;right:0;top:10px;height:2px;background:inherit;background-size:inherit}
+.link{margin-bottom:10px}
 .link span{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
 .lan-tags{display:flex;gap:8px;margin-top:18px}
 .lan-tags span{font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:10px;background:var(--solid);color:var(--on-solid)}
@@ -595,9 +603,12 @@ a.fbc:hover .ic{transform:scale(1.08) rotate(-4deg);background:var(--brand-soft)
 
   /* LAN link: flowing dashes + packet */
   .link{background-size:12px 2px;animation:dash .9s linear infinite}
-  .link::after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#1FA8E8;box-shadow:0 0 12px #1FA8E8;animation:packet 2.4s var(--ease) infinite}
+  .link::after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#1FA8E8;box-shadow:0 0 12px #1FA8E8;animation:packet 3.2s var(--ease) infinite}
   @keyframes dash{to{background-position:12px 0}}
-  @keyframes packet{0%{left:0;opacity:0}12%,88%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+  .link .back{animation:dash .9s linear infinite reverse}
+  .link .back::after{content:"";position:absolute;top:-3px;left:calc(100% - 8px);width:8px;height:8px;border-radius:50%;background:#1FA8E8;box-shadow:0 0 12px #1FA8E8;opacity:0;animation:packetBack 3.2s var(--ease) infinite}
+  @keyframes packet{0%{left:0;opacity:0}6%,40%{opacity:1}46%,100%{left:calc(100% - 8px);opacity:0}}
+  @keyframes packetBack{0%,50%{left:calc(100% - 8px);opacity:0}56%,90%{opacity:1}96%,100%{left:0;opacity:0}}
 
   /* engine wave drift */
   .wave{animation:drift 12s ease-in-out infinite alternate}
@@ -1109,7 +1120,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
     <h1 class="display">一站式<br><span class="grad-text">安卓本地 AI</span></h1>
     <p class="lead"><span class="ib">聊天、智能体、生图、语音、翻译，</span><span class="ib">全在手机上跑</span></p>
     <div class="cta">
-      <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.4.2/IRIDIS-3.4.2.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
+      <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.7.1/IRIDIS-3.7.1.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
       <a class="btn btn-line" href="https://github.com/WWRJ3321/IRIDIS"><svg class="ico"><use href="#i-github"/></svg>GitHub<span class="stars" data-stars hidden></span></a>
     </div>
     <p class="rel-meta" data-rel hidden><i></i><span></span></p>
@@ -1157,7 +1168,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
         <div class="row">
           <span class="chip on"><svg class="ico"><use href="#i-agent"/></svg>智能体</span>
           <span class="chip"><svg class="ico"><use href="#i-bulb"/></svg>思考</span>
-          <span class="chip"><svg class="ico"><use href="#i-bolt"/></svg>高速</span>
+          <span class="chip"><svg class="ico"><use href="#i-book"/></svg>技能</span>
           <span class="sp"></span>
           <span class="round dark"><svg class="ico"><use href="#i-up"/></svg></span>
         </div>
@@ -1173,7 +1184,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
 <div class="wrap">
   <div class="facts">
     <div class="fact"><span class="it"><svg class="ico"><use href="#i-wifioff"/></svg></span><div><b>离线可用</b><span>模型下好，断网也能用</span></div></div>
-    <div class="fact"><span class="it"><svg class="ico"><use href="#i-phone"/></svg></span><div><b>数据不出手机</b><span>对话、记忆、文件只存本机</span></div></div>
+    <div class="fact"><span class="it"><svg class="ico"><use href="#i-phone"/></svg></span><div><b>数据存在本机</b><span>对话、记忆、文件只存本机</span></div></div>
     <div class="fact"><span class="it"><svg class="ico"><use href="#i-code"/></svg></span><div><b>免费开源</b><span>Apache-2.0，代码在 GitHub</span></div></div>
   </div>
 </div>
@@ -1199,12 +1210,12 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
       <div class="txt">
         <div class="eyebrow">智能体</div>
         <h3 class="h2">交给它<br>放心撤销</h3>
-        <p class="lead">读写文件、联网搜索、调用 MCP 工具，每一处改动都可以撤销</p>
+        <p class="lead">看文件、改文件、联网查资料、调用 MCP 工具，每一处改动都可以撤销</p>
         <ul class="pts">
-          <li><span class="it sm"><svg class="ico"><use href="#i-file"/></svg></span><span>读写文件：整理、改写、生成</span></li>
-          <li><span class="it sm"><svg class="ico"><use href="#i-search"/></svg></span><span>联网搜索：只在需要时联网</span></li>
+          <li><span class="it sm"><svg class="ico"><use href="#i-file"/></svg></span><span>文件：先看再答，可只改其中一段</span></li>
+          <li><span class="it sm"><svg class="ico"><use href="#i-search"/></svg></span><span>联网：搜索、读网页、下载到工作区</span></li>
           <li><span class="it sm"><svg class="ico"><use href="#i-plug"/></svg></span><span>MCP：接入外部工具</span></li>
-          <li><span class="it sm"><svg class="ico"><use href="#i-undo"/></svg></span><span>可撤销：一键退回改动</span></li>
+          <li><span class="it sm"><svg class="ico"><use href="#i-undo"/></svg></span><span>可撤销：移动删除先问你，一键退回</span></li>
         </ul>
       </div>
       <div class="vis">
@@ -1260,9 +1271,9 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
       <div class="txt">
         <div class="eyebrow">本地生图</div>
         <h3 class="h2">手机上出图<br>边画边看</h3>
-        <p class="lead">支持 SD1.5、SDXL、SD3.5、FLUX，可叠加 LoRA，生成过程实时预览</p>
+        <p class="lead">支持 SD1.5、SDXL、SD3.5、FLUX、Z-Image，可叠加 LoRA，生成过程实时预览</p>
         <ul class="pts">
-          <li><span class="it sm"><svg class="ico"><use href="#i-image"/></svg></span><span>SD1.5 · SDXL · SD3.5 · FLUX</span></li>
+          <li><span class="it sm"><svg class="ico"><use href="#i-image"/></svg></span><span>SD1.5 · SDXL · SD3.5 · FLUX · Z-Image</span></li>
           <li><span class="it sm"><svg class="ico"><use href="#i-agent"/></svg></span><span>LoRA：叠加喜欢的风格</span></li>
           <li><span class="it sm"><svg class="ico"><use href="#i-scan"/></svg></span><span>实时预览：每一步看得见</span></li>
         </ul>
@@ -1317,7 +1328,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
         <p>同一 Wi-Fi 下的电脑直接调用，兼容 OpenAI / Ollama 接口</p>
         <div class="lan" data-anim>
           <div class="dev"><span class="d"><img src="assets/mark.svg" alt=""></span>手机</div>
-          <div class="link"><span>局域网</span></div>
+          <div class="link"><span>局域网</span><i class="back"></i></div>
           <div class="dev"><span class="lap">API</span>电脑</div>
         </div>
         <div class="lan-tags"><span>OpenAI</span><span>Ollama</span></div>
@@ -1325,11 +1336,24 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
       <div class="bx">
         <div class="kicker">语音与翻译</div>
         <h3 class="h3">说、听、译，离线也行</h3>
-        <p>装好语音包和翻译包，断网也能用</p>
+        <p>装好语音包和翻译包，断网也能用；人名术语可设热词</p>
         <div class="vo" aria-hidden="true" data-anim>
           <i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:35%"></i><i style="height:70%"></i><i style="height:90%"></i><i style="height:50%"></i><i style="height:25%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:75%"></i><i style="height:30%"></i>
         </div>
         <div class="lan-tags vo-tags"><span>语音</span><span>翻译</span><span>离线可用</span></div>
+      </div>
+      <div class="bx wide cloud">
+        <div class="cl-txt">
+          <div class="kicker">云端模型 · API</div>
+          <h3 class="h3">手机跑不动，就接云端</h3>
+          <p>填上地址和密钥，DeepSeek、硅基流动、OpenRouter 等 OpenAI 兼容服务都能用，和本机模型在同一处切换</p>
+          <div class="lan-tags"><span>OpenAI 兼容</span><span>DeepSeek</span><span>OpenRouter</span></div>
+        </div>
+        <div class="mem">
+          <div class="mem-row"><span class="it sm"><svg class="ico"><use href="#i-book"/></svg></span>上下文<span class="r">默认 64K · 最多 512K</span></div>
+          <div class="mem-row"><span class="it sm"><svg class="ico"><use href="#i-bulb"/></svg></span>思考<span class="r">按服务商自动打开</span></div>
+          <div class="mem-row"><span class="it sm"><svg class="ico"><use href="#i-image"/></svg></span>看图<span class="r">支持的模型能读图</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1401,16 +1425,18 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
       <div>
         <div class="eyebrow"><svg class="ico"><use href="#i-lock"/></svg>隐私</div>
         <h2 class="h2" style="margin-top:12px">你的数据<br>只在你手里</h2>
-        <p class="lead">对话、记忆、文件只存本机，不上传</p>
+        <p class="lead">对话、记忆、文件只存本机；用本地模型时不上传</p>
         <div class="stay"><span><svg class="ico"><use href="#i-chat"/></svg>对话</span><span><svg class="ico"><use href="#i-brain"/></svg>记忆</span><span><svg class="ico"><use href="#i-file"/></svg>文件</span></div>
       </div>
       <div class="net">
         <h3>只在这些时候联网</h3>
         <ul>
           <li><span class="it sm"><svg class="ico"><use href="#i-cloud"/></svg></span><span>下载模型、语音包、翻译包</span></li>
-          <li><span class="it sm"><svg class="ico"><use href="#i-search"/></svg></span><span>智能体联网搜索</span></li>
+          <li><span class="it sm"><svg class="ico"><use href="#i-search"/></svg></span><span>智能体联网搜索、读网页</span></li>
           <li><span class="it sm"><svg class="ico"><use href="#i-plug"/></svg></span><span>使用远程 MCP</span></li>
           <li><span class="it sm"><svg class="ico"><use href="#i-lan"/></svg></span><span>开启局域网 API</span></li>
+            <li><span class="it sm"><svg class="ico"><use href="#i-chat"/></svg></span><span>使用云端模型（对话发给你选的服务商）</span></li>
+            <li><span class="it sm"><svg class="ico"><use href="#i-down"/></svg></span><span>检查和下载更新（设置里可关自动检查）</span></li>
         </ul>
         <p class="note">除此之外，IRIDIS 不需要网络</p>
       </div>
@@ -1432,10 +1458,12 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
     </div>
     <div class="faq">
       <details class="qa"><summary><span class="it sm"><svg class="ico"><use href="#i-code"/></svg></span>真的免费吗？<i class="pm" aria-hidden="true"></i></summary><div class="a"><p>完全免费，Apache-2.0 开源</p></div></details>
-      <details class="qa"><summary><span class="it sm"><svg class="ico"><use href="#i-wifioff"/></svg></span>需要联网吗？<i class="pm" aria-hidden="true"></i></summary><div class="a"><p>模型下好后可离线使用。只有下载资源、联网搜索、远程 MCP、局域网 API 会联网</p></div></details>
+      <details class="qa"><summary><span class="it sm"><svg class="ico"><use href="#i-wifioff"/></svg></span>需要联网吗？<i class="pm" aria-hidden="true"></i></summary><div class="a"><p>本地模型下好后可离线使用。只有下载资源、联网搜索、远程 MCP、局域网 API、云端模型、检查更新会联网</p></div></details>
       <details class="qa"><summary><span class="it sm"><svg class="ico"><use href="#i-cpu"/></svg></span>我的手机能跑吗？<i class="pm" aria-hidden="true"></i></summary><div class="a"><p>Android 12+、arm64。建议骁龙 8 Gen 1 以上；跑 4B 以上模型建议 12 GB 内存</p></div></details>
-      <details class="qa"><summary><span class="it sm"><svg class="ico"><use href="#i-agent"/></svg></span>用哪些引擎和模型？<i class="pm" aria-hidden="true"></i></summary><div class="a"><p>对话引擎：llama.cpp、MNN、LiteRT-LM、GenieX。生图：SD1.5、SDXL、SD3.5、FLUX，支持 LoRA</p></div></details>
-      <details class="qa"><summary><span class="it sm"><svg class="ico"><use href="#i-shield"/></svg></span>哪里下载才是官方？<i class="pm" aria-hidden="true"></i></summary><div class="a"><p>只有 GitHub Releases 和 QQ 群 1106294553，其他渠道都不是官方</p></div></details>
+      <details class="qa"><summary><span class="it sm"><svg class="ico"><use href="#i-agent"/></svg></span>用哪些引擎和模型？<i class="pm" aria-hidden="true"></i></summary><div class="a"><p>本地对话引擎：llama.cpp、MNN、LiteRT-LM、GenieX，也能接 OpenAI 兼容的云端模型。生图：SD1.5、SDXL、SD3.5、FLUX、Z-Image，支持 LoRA</p></div></details>
+      <details class="qa"><summary><span class="it sm"><svg class="ico"><use href="#i-file"/></svg></span>能发图片、音频、视频吗？<i class="pm" aria-hidden="true"></i></summary><div class="a"><p>可以。能识图的模型直接看图片和视频画面；能听的模型直接听声音，听不了的先在本机转成文字</p></div></details>
+        <details class="qa"><summary><span class="it sm"><svg class="ico"><use href="#i-down"/></svg></span>怎么更新？<i class="pm" aria-hidden="true"></i></summary><div class="a"><p>3.7.0 起在 App 里就能更新：有新版本会显示更新内容，点「下载并安装」，下好先检查是不是官方安装包，聊天记录和设置都不会丢。GitHub 慢可以在「关于」里填下载镜像</p></div></details>
+        <details class="qa"><summary><span class="it sm"><svg class="ico"><use href="#i-shield"/></svg></span>哪里下载才是官方？<i class="pm" aria-hidden="true"></i></summary><div class="a"><p>只有 GitHub Releases 和 QQ 群 1106294553，其他渠道都不是官方</p></div></details>
     </div>
   </div>
 </section>
@@ -1488,7 +1516,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
     <h2 class="h2">装上 IRIDIS</h2>
     <p class="lead">一站式安卓本地 AI，免费开源</p>
     <div class="cta">
-      <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.4.2/IRIDIS-3.4.2.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
+      <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.7.1/IRIDIS-3.7.1.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
       <a class="btn btn-line" href="https://github.com/WWRJ3321/IRIDIS"><svg class="ico"><use href="#i-github"/></svg>GitHub<span class="stars" data-stars hidden></span></a>
     </div>
   </div>
@@ -1501,7 +1529,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
     <span>基于 Apache-2.0 协议开源</span>
     <div class="links">
       <a href="https://github.com/WWRJ3321/IRIDIS">GitHub</a>
-      <a data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.4.2/IRIDIS-3.4.2.apk">下载</a>
+      <a data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.7.1/IRIDIS-3.7.1.apk">下载</a>
       <a href="https://github.com/WWRJ3321/IRIDIS/discussions">讨论区</a>
       <a href="https://github.com/WWRJ3321/IRIDIS/issues">反馈 Bug</a>
     </div>
@@ -1511,7 +1539,7 @@ p,li,.lead,.h3,.qa summary,.fbc p{text-wrap:pretty}
 <div class="mbar glass" role="region" aria-label="下载 IRIDIS">
   <img src="assets/app-icon.svg" alt="">
   <div><b>IRIDIS</b><small data-rel-short>免费开源 · Android 12+</small></div>
-  <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.4.2/IRIDIS-3.4.2.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
+  <a class="btn btn-dark" data-apk href="https://github.com/WWRJ3321/IRIDIS/releases/download/v3.7.1/IRIDIS-3.7.1.apk"><svg class="ico"><use href="#i-down"/></svg>下载 APK</a>
 </div>
 
 <script>
